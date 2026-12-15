@@ -2,6 +2,20 @@
 
 > 本项目是从[https://github.com/PEIDACHUI/baixiaochun-pet](https://github.com/PEIDACHUI/baixiaochun-pet) 的window版本修改来的。原版只支持window，所以改了壳子支持macOS，增删了几段语音。
 
+<p>
+  <a href="https://github.com/jueduibishi/BaiXiaoChunPet-mac/releases/latest/download/BaiXiaoChunPet-1.0.0.dmg">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-DMG-2ea44f?style=for-the-badge&logo=apple&logoColor=white" alt="下载 DMG" height="28">
+  </a>
+  <a href="https://github.com/jueduibishi/BaiXiaoChunPet-mac/releases/latest/download/BaiXiaoChunPet-1.0.0-source.zip">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E6%BA%90%E7%A0%81-555?style=for-the-badge&logo=github&logoColor=white" alt="下载源码" height="28">
+  </a>
+  <a href="https://github.com/jueduibishi/BaiXiaoChunPet-mac/releases">
+    <img src="https://img.shields.io/github/v/release/jueduibishi/BaiXiaoChunPet-mac?label=version&style=for-the-badge" alt="版本">
+  </a>
+  <img src="https://img.shields.io/badge/macOS-13%2B-blue?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/arch-arm64%20%7C%20x86__64-informational?style=for-the-badge" alt="架构">
+</p>
+
 一只住在桌面上的白小纯：坐在等距视角的键盘前，你敲键盘他会跟着打字，鼠标悬停会说话，按住脑袋能摸头，用不到的透明区域鼠标可以正常点穿。
 
 Windows 版的渲染层（角色立绘、键盘鼠标、气泡、语音）原样复用，**只重写了原生外壳**：WPF + WebView2 → Swift + WKWebView。
