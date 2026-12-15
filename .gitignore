@@ -11,3 +11,6 @@ Resources/AppIcon.icns
 # macOS 杂物
 .DS_Store
 ._*
+
+# 打包产物
+*.dmg
