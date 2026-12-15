@@ -109,38 +109,6 @@ BaiXiaoChunPet-mac/
 
 `pet://` 是自定义 URL scheme，把 `Resources/` 当站点根加载 `index.html`——这样 ES module、`fetch`、`<audio>` 都能正常工作，又不需要开本地 HTTP 端口。
 
-## 改素材 / 加语音
-
-和原工程一样改 `Resources/skins/baixiaochun/`：
-
-- 表情帧：`idle / blink / happy / type / shy / silly / wow / cool` 八张 PNG
-- 语音：`voice/*.mp3`，在 `manifest.json` 的 `voiceLoop.items` 里登记 `file`、`text`（气泡台词）、`state`（播这条时切哪个表情）
-- 改完重新打包并重启 app，WebView 不热重载
-
-```json
-{
-  "file": "voice/02.mp3",
-  "text": "风回应我了",
-  "state": "silly"
-}
-```
-
-注意别在 JSON 里留尾逗号，解析失败会导致整条语音列表不生效。
-
-## 排查
-
-窗口是透明的，系统截图工具抓不到内容（Windows 版同样如此），所以内置了离屏渲染：
-
-```bash
-# 直接把某套皮肤、某个表情画出来存 PNG
-白小纯桌宠.app/Contents/MacOS/BaiXiaoChunPet --snapshot /tmp/pet.png --expression happy --bubble "测试气泡"
-
-# 跑一遍点击/拖拽链路自检
-白小纯桌宠.app/Contents/MacOS/BaiXiaoChunPet --selftest
-```
-
-运行日志在 `~/Library/Application Support/BaiXiaoChun-Pet1.0/log.txt`，记录启动、权限状态、点击、拖拽、锁屏自愈事件和页面 console 输出。出问题先看它。
-
 ## 构建与分发
 
 `./build.sh` 的签名策略自动识别：
@@ -154,8 +122,6 @@ BaiXiaoChunPet-mac/
 
 - 键鼠联动依赖系统授权，macOS 大版本升级后若失效，把开关关掉再打开
 - 悬停语音靠 20Hz 轮询光标，和窗口内真实鼠标移动约有 50ms 延迟，听感上无差别
-- 未公证版本在别人电脑上仍需「仍要打开」一次
-- 原工程的 `白小纯.ico`、`rcedit-x64.exe`、`.bat` 在 macOS 上无意义，没有带过来
 
 ## 致谢
 
