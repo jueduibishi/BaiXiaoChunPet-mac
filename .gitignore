@@ -1,0 +1,13 @@
+# 构建产物
+build/
+*.app/
+
+# 发布压缩包（用 Releases 或网盘分发，不塞进仓库）
+*.zip
+
+# 由 build.sh 从 icon-1024.png 自动生成的图标
+Resources/AppIcon.icns
+
+# macOS 杂物
+.DS_Store
+._*

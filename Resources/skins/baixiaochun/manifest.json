@@ -1,0 +1,108 @@
+{
+  "id": "baixiaochun",
+  "name": "白小纯 · 真人",
+  "canvas": {
+    "width": 560,
+    "height": 440
+  },
+  "defaultOutfit": "daily",
+  "outfits": [
+    {
+      "id": "daily",
+      "name": "蓝冲锋衣",
+      "frames": {
+        "idle": "idle.png",
+        "blink": "blink.png",
+        "happy": "happy.png",
+        "type": "type.png",
+        "shy": "shy.png",
+        "silly": "silly.png",
+        "wow": "wow.png",
+        "cool": "cool.png"
+      }
+    }
+  ],
+  "stickers": [],
+  "lines": {
+    "click": [
+      "干啥呀你，戳我干啥。",
+      "哎哟，别闹，我正忙着呢。",
+      "你再戳，我就生气了奥。",
+      "我普通话不标准，但我说的是真话。",
+      "摸摸头可以，别戳脸。"
+    ],
+    "drag": [
+      "哎哎哎，放我下来，我恐高！",
+      "轻点儿，我这衣服是新的。",
+      "要带我去哪儿啊？"
+    ],
+    "idle": [
+      "我这普通话，标不标准你说了算。",
+      "坐着歇会儿，别卷了。",
+      "今天也是可爱的一天。",
+      "你这电脑，比我还能熬夜。",
+      "别老盯着屏幕，看看我。"
+    ],
+    "outfit": [
+      "换好啦，好看不？",
+      "这身行不行？"
+    ],
+    "pet": [
+      "嗯……就这儿，舒服。",
+      "再摸一会儿。",
+      "哎呀别停。"
+    ],
+    "type": [
+      "手速跟不上了。",
+      "别催别催，我在敲。",
+      "这键盘有点硬奥。"
+    ]
+  },
+  "voice": {
+    "click": [],
+    "drag": [],
+    "idle": [],
+    "outfit": []
+  },
+  "voiceLoop": {
+    "mode": "hover",
+    "enabled": true,
+    "gap": 900,
+    "items": [
+      {
+        "file": "voice/01.mp3",
+        "text": "能别放屁吗",
+        "state": "type"
+      },
+      {
+        "file": "voice/02.mp3",
+        "text": "风回应我了",
+        "state": "silly"
+      },
+      {
+        "file": "voice/03.mp3",
+        "text": "wuo~ 传奇",
+        "state": "idle"
+      },
+      {
+        "file": "voice/04.mp3",
+        "text": "普通话说不标准",
+        "state": "happy"
+      },
+      {
+        "file": "voice/05.mp3",
+        "text": "新鲜空气好舒服",
+        "state": "cool"
+      },
+      {
+        "file": "voice/06.mp3",
+        "text": "热",
+        "state": "wow"
+      }
+    ]
+  },
+  "fishing": {
+    "itemIndex": 3,
+    "text": "摸鱼中……"
+  }
+}
