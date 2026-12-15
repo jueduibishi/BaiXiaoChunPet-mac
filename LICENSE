@@ -1,0 +1,110 @@
+BaiXiaoChunPet-mac 非商业使用许可协议
+Non-Commercial License v1.0
+==================================================
+
+Copyright (c) 2026 jueduibishi (https://github.com/jueduibishi)
+
+本许可适用于本仓库（https://github.com/jueduibishi/BaiXiaoChunPet-mac）中由
+本项目作者编写的全部源代码、构建脚本与文档（以下简称"本软件"）。
+
+一、来源声明
+
+本软件是 Windows 版桌面宠物项目 https://github.com/PEIDACHUI/baixiaochun-pet
+（以下简称"上游项目"，作者 PEIDACHUI）的 macOS 移植版本。本仓库仅重写了
+macOS 原生外壳（Swift + WKWebView），网页渲染层、角色立绘、语音等素材来自
+上游项目。本项目与上游项目作者、与"白小纯"相关 IP 权利人之间不存在隶属、
+合作或授权代理关系，也未被其背书。上游项目原有的一切权利声明继续有效。
+
+二、授予的权利（允许）
+
+在遵守本许可全部条款的前提下，任何人可免费、非独占地：
+
+1. 下载、安装并在自己的设备上使用本软件；
+2. 复制、分发本软件的原始副本，包括通过网盘、群聊、博客等方式免费分享；
+3. 阅读、修改源代码，并编译自用（含为自己增删语音、表情等素材）；
+4. 发布基于本软件的修改版本，前提是同时满足第五条的署名与许可要求。
+
+三、限制（禁止）
+
+1. 禁止任何形式的商业使用。"商业使用"包括但不限于：
+   a. 出售本软件或其修改版本，或对下载、安装、使用收取任何费用；
+   b. 将本软件用于付费课程、付费社群、知识付费内容、会员权益；
+   c. 与本软件捆绑销售硬件、服务或其他商品；
+   d. 以本软件承接有偿开发、定制、代打包、代签名等付费服务；
+   e. 在软件内、安装包内或分发页面投放商业广告、导流变现；
+   f. 将本软件或其修改版本上传至任何需要付费才能获取的渠道。
+2. 禁止以任何形式对分发本软件的行为本身收费（包括"打包费""下载费"
+   "代装费""网盘加速费"等名义）。
+3. 禁止移除、隐藏或修改本许可文件、源代码中的版权声明，以及 README 中
+   对上游项目的出处说明。
+4. 禁止将本软件或其修改版本称为原创作品，或暗示为本项目作者独立开发。
+5. 禁止使用本项目作者或上游项目作者的名义进行宣传、背书或商业推广。
+6. 禁止将本软件用于任何违反所在地法律法规的用途。
+
+四、素材权利排除（重要）
+
+本许可仅覆盖第一条所述由本项目作者编写的代码与文档，不覆盖任何第三方素材：
+
+1. "白小纯"角色形象及相关美术、立绘、表情帧的著作权归原权利方所有；
+2. 语音、音效等素材的权利归其各自权利人所有；
+3. 网页渲染层（web/ 目录）的权利归上游项目作者 PEIDACHUI 所有。
+
+上述素材在本仓库中的存在，仅为兼容上游项目、使移植版本得以运行，不构成
+本项目作者对上述素材的任何权利主张，也不构成对使用者的任何转授权。使用者
+如将上述素材用于本许可允许范围之外的用途，需自行取得相应权利人的许可。
+
+若任何权利人认为本仓库对其作品的使用不当，请联系本项目作者，本项目将
+在核实后立即移除相关内容。
+
+五、署名与相同许可要求
+
+分发本软件或其修改版本时，必须：
+
+1. 保留本 LICENSE 文件全文；
+2. 在显著位置标明本软件来自 https://github.com/jueduibishi/BaiXiaoChunPet-mac，
+   并说明其源自上游项目 https://github.com/PEIDACHUI/baixiaochun-pet；
+3. 对修改版本，注明"本版本经过修改，非原版"，且修改版本同样适用本许可，
+   不得附加额外限制。
+
+六、无担保
+
+本软件按"现状"（AS IS）提供，不附带任何明示或默示的担保，包括但不限于
+适销性、特定用途适用性和不侵权的担保。作者不保证本软件无缺陷、不保证其
+运行不中断、不保证与任何系统版本或硬件兼容。
+
+七、责任限制
+
+在适用法律允许的最大范围内，本项目作者不对因使用或无法使用本软件而产生的
+任何直接、间接、偶然、特殊或后果性损失承担责任，包括但不限于数据丢失、
+设备损坏、系统权限被修改、业务中断或利润损失。使用者自行承担使用本软件的
+全部风险。
+
+八、许可终止
+
+违反本许可任一条款，本许可授予的权利立即自动终止。终止后应立即停止使用
+并删除本软件的全部副本。作者保留追究相关责任的权利。
+
+九、商业授权
+
+如需商业使用，请先联系本项目作者，并由使用者自行取得上游项目作者及
+"白小纯"相关 IP 权利人的授权。在未取得全部必要授权前，不得进行任何
+商业使用。
+
+十、其他
+
+本许可未尽事宜，适用中华人民共和国法律。若本许可的任何条款被认定无效或
+不可执行，其余条款继续有效。
+
+--------------------------------------------------
+English Summary (for reference only; the Chinese text above prevails)
+
+This is a NON-COMMERCIAL license for the macOS port BaiXiaoChunPet-mac.
+You may use, copy, modify and redistribute it for free for personal,
+non-commercial purposes, provided you keep this LICENSE file, credit both
+this repository and the upstream project
+(https://github.com/PEIDACHUI/baixiaochun-pet), and do not charge for
+distribution. Any commercial use — selling, paid distribution, bundling,
+paid services, advertising — is prohibited without prior written permission.
+Character artwork, voice assets and the web rendering layer are NOT covered
+by this license; their rights remain with their respective owners.
+The software is provided "AS IS", without warranty of any kind.

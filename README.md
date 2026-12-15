@@ -14,9 +14,12 @@
   </a>
   <img src="https://img.shields.io/badge/macOS-13%2B-blue?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 13+">
   <img src="https://img.shields.io/badge/arch-arm64%20%7C%20x86__64-informational?style=for-the-badge" alt="架构">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-%E9%9D%9E%E5%95%86%E4%B8%9A%E4%BD%BF%E7%94%A8-red?style=for-the-badge" alt="许可：非商业使用">
+  </a>
 </p>
 
-> **使用限制**：本项目仅供个人学习与非商业使用，**禁止任何形式的商业销售或收费分发**，详见文末[免责声明](#免责声明)。
+> **使用限制**：本项目仅供个人学习与非商业使用，**禁止任何形式的商业销售或收费分发**。完整条款见 [LICENSE](LICENSE)，其他说明见文末[免责声明](#免责声明)。
 
 一只住在桌面上的白小纯：坐在等距视角的键盘前，你敲键盘他会跟着打字，鼠标悬停会说话，按住脑袋能摸头，用不到的透明区域鼠标可以正常点穿。
 
@@ -127,12 +130,18 @@ BaiXiaoChunPet-mac/
 
 ## 致谢
 
-- 角色形象、立绘、语音与网页渲染层来自 [PEIDACHUI/baixiaochun-pet](https://github.com/PEIDACHUI/baixiaochun-pet)（Windows 版），本仓库只重写了 macOS 原生外壳并按需增删了语音
+- 原作者 **PEIDACHUI**，原始 Windows 版项目：[PEIDACHUI/baixiaochun-pet](https://github.com/PEIDACHUI/baixiaochun-pet)。角色形象、立绘、语音与网页渲染层均来自该项目，本仓库只重写了 macOS 原生外壳并按需增删了语音
 - 「白小纯」相关形象版权归原权利方所有，本项目为非官方移植，仅供个人学习与自用
 
 ## 免责声明
 
-本项目是个人兴趣驱动的**非官方移植**，与「白小纯」IP 权利人、原 Windows 版作者均无隶属或合作关系。
+本项目是个人兴趣驱动的**非官方移植**。原作者为 **PEIDACHUI**，原始 Windows 版项目地址：
+
+```
+https://github.com/PEIDACHUI/baixiaochun-pet
+```
+
+本项目与原作者 PEIDACHUI、与「白小纯」相关 IP 权利人之间均无隶属、合作或授权代理关系，也未获得其背书。**代码与文档的使用条款以仓库根目录的 [LICENSE](LICENSE) 为准**（非商业使用许可），以下为要点摘要。
 
 - **禁止商业使用**：不得将本项目（含源码、安装包、DMG）用于任何商业或收费行为，包括但不限于出售、付费下载、捆绑销售、付费社群或知识付费内容、预装在收费硬件中、以本项目承接有偿开发或作为收费服务的一部分。
 - **可免费分享**：欢迎自由下载、自行编译、修改自用，也欢迎免费转发本仓库链接；但不得以任何形式对分发本身收费。
@@ -140,4 +149,4 @@ BaiXiaoChunPet-mac/
 - **无担保**：软件按「现状」提供，不保证无缺陷，也不保证适用于任何特定用途；因使用或无法使用本软件产生的任何直接或间接损失，作者不承担责任。
 - **来源与安全**：App 未经 Apple 公证（ad-hoc 签名），首次打开需「仍要打开」；请只从本仓库的 Releases 下载，不建议使用来源不明的二次打包版本。
 
-如需商业授权，请自行联系原 IP 权利人。
+如需商业使用，请先联系本项目作者取得书面许可，并自行取得原作者 PEIDACHUI 及「白小纯」相关 IP 权利人的授权。
