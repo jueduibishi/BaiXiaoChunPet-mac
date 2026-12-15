@@ -81,12 +81,35 @@ function setVoiceLoop(on) {
 // ---------------- 悬停语音（鼠标移到角色身上说一句） ----------------
 
 let hoveringPet = false;
+let fishingHoverTurn = 0;
+
+const FISHING_HOVER_FALLBACK = [
+  "别吵，忙着摸鱼",
+  "摸鱼中，勿扰",
+  "工资不会自己涨，鱼得自己摸",
+  "我在思考人生……并没有",
+];
+
+// 摸鱼状态下鼠标移过来：只做摸鱼反应，不播正常语音
+function fishingHover(cfg) {
+  const lines = Array.isArray(cfg.hover) && cfg.hover.length ? cfg.hover : FISHING_HOVER_FALLBACK;
+  bubble.show(lines[fishingHoverTurn % lines.length], 2600);
+  fishingHoverTurn += 1;
+  state.renderer?.setExpression("happy", 1600);
+  state.renderer?.bump(0.5);
+  showSticker("snack", 2600, true);
+}
 
 function hoverVoice(over) {
   if (over === hoveringPet) return;
   hoveringPet = over;
   document.body.style.cursor = over ? "grab" : "default";
-  if (!over || state.fishing) return;
+  if (!over) return;
+
+  if (state.fishing) {
+    fishingHover(state.skin?.manifest?.fishing || {});
+    return;
+  }
 
   const played = state.voiceLoop?.playNextOnce();
   if (played) {
@@ -104,16 +127,10 @@ function setFishing(on) {
 
   if (state.fishing) {
     state.voiceLoop?.setResting(true);
-    showSticker("snack", 3200);
-    const total = state.voiceLoop?.items.length || 0;
-    const idx = Number.isInteger(cfg.itemIndex) ? cfg.itemIndex : total - 1;
-    if (state.voiceLoop && idx >= 0 && idx < total) {
-      state.voiceLoop.playOnce(idx);
-      state.renderer?.setExpression("happy", 1800);
-    } else {
-      bubble.show(cfg.text || "摸鱼中……", 2600);
-      state.renderer?.setExpression("happy", 1800);
-    }
+    // 摸鱼三件套：零食贴图 + 「摸鱼中……」气泡 + 短暂开心表情，语音保持安静
+    showSticker("snack", 3600);
+    bubble.show(cfg.text || "摸鱼中……", 3000);
+    state.renderer?.setExpression("happy", 2200);
   } else {
     state.voiceLoop?.setResting(false);
     state.renderer?.setExpression("idle", 0);
@@ -174,6 +191,8 @@ function showSticker(id, duration = 2800, auto = false) {
   const all = state.skin?.stickers || [];
   if (!all.length) return false;
   if (auto && performance.now() - lastStickerAt < 6000) return false;
+  // 随机点名（id 为空）只有在贴图库里不止一张时才弹，避免点一下角色就一定是同一张
+  if (!id && all.length < 2) return false;
   const sticker = id && id !== "random" ? stickerById(id) : all[Math.floor(Math.random() * all.length)];
   if (!sticker) return false;
   lastStickerAt = performance.now();

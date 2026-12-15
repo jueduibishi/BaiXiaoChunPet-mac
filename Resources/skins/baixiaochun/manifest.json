@@ -22,7 +22,13 @@
       }
     }
   ],
-  "stickers": [],
+  "stickers": [
+    {
+      "id": "snack",
+      "label": "零食",
+      "file": "stickers/snack.png"
+    }
+  ],
   "lines": {
     "click": [
       "干啥呀你，戳我干啥。",
@@ -103,6 +109,12 @@
   },
   "fishing": {
     "itemIndex": 3,
-    "text": "摸鱼中……"
+    "text": "摸鱼中……",
+    "hover": [
+      "别吵，忙着摸鱼",
+      "摸鱼中，勿扰",
+      "工资不会自己涨，鱼得自己摸",
+      "我在思考人生……并没有"
+    ]
   }
 }

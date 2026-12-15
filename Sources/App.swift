@@ -63,10 +63,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
         if settings.value.inputLink {
             let report = GlobalInput.permissionReport()
-            Log.write("键鼠联动权限：辅助功能=\(report.accessibility ? "有" : "无")，输入监控=\(report.inputMonitoring ? "有" : "无")")
-            if !report.inputMonitoring || !report.accessibility {
-                if !report.inputMonitoring { GlobalInput.requestInputMonitoring() }
-                if !report.accessibility { GlobalInput.requestTrust() }
+            Log.write("键鼠联动权限：输入监控=\(report.inputMonitoring ? "有" : "无")")
+            if !report.inputMonitoring {
+                GlobalInput.requestInputMonitoring()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
                     self?.showPermissionHelp(justRequested: true)
                 }
@@ -478,15 +477,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     private func wireGlobalInput() {
         globalInput.onKey = { [weak self] code, down in
             guard let self, self.settings.value.inputLink else { return }
-            if down, code == "KeyM" {
-                self.toggleMute()
-                return
-            }
-            if down, code == "KeyR" {
-                self.reloadSkin()
-                return
-            }
             self.send(["type": "input", "evt": down ? "keydown" : "keyup", "code": code])
+        }
+        // ⌘Y 静音：走全局监听，任何 app 在前台都能用
+        globalInput.onCommandY = { [weak self] in
+            guard let self, self.settings.value.inputLink else { return }
+            self.toggleMute()
+        }
+        globalInput.onCommandR = { [weak self] in
+            guard let self, self.settings.value.inputLink else { return }
+            self.reloadSkin()
         }
         globalInput.onMouse = { [weak self] code, down in
             guard let self, self.settings.value.inputLink else { return }
@@ -546,11 +546,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         menu.addItem(.separator())
 
         addItem(menu, "窗口置顶", #selector(toggleTopMost), state: settings.value.topMost)
+        addItem(menu, "摸鱼模式", #selector(toggleFishing), state: settings.value.fishing)
         addItem(menu, "点击穿透", #selector(toggleClickThrough), state: settings.value.clickThrough)
         addItem(menu, "智能穿透（透明处不挡点击）", #selector(toggleSmart), state: settings.value.smartPassthrough)
         addItem(menu, "键鼠联动", #selector(toggleInputLink), state: settings.value.inputLink)
         addItem(menu, "悬停语音", #selector(toggleVoiceLoop), state: settings.value.loopVoice)
-        addItem(menu, "摸鱼模式", #selector(toggleFishing), state: settings.value.fishing)
         menu.addItem(.separator())
 
         // 换装
@@ -606,7 +606,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         menu.addItem(scaleParent)
 
         menu.addItem(.separator())
-        addItem(menu, "静音", #selector(toggleMute), key: "m", state: settings.value.muted)
+        addItem(menu, "静音", #selector(toggleMute), key: "y", state: settings.value.muted)
         addItem(menu, "重载皮肤", #selector(reloadSkin), key: "r")
 
         let perm = GlobalInput.permissionReport()
@@ -676,8 +676,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let on = !settings.value.inputLink
         settings.update { $0.inputLink = on }
         send(["type": "inputLink", "on": on])
-        if on && !GlobalInput.isTrusted() {
-            GlobalInput.requestTrust()
+        if on && !GlobalInput.hasInputMonitoring() {
+            GlobalInput.requestInputMonitoring()
         }
     }
 
@@ -693,7 +693,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         send(["type": "fishing", "on": on])
     }
 
+    private var lastMuteToggle = Date.distantPast
+
     @objc private func toggleMute() {
+        // 菜单快捷键与全局监听可能同时触发同一次按键，这里做一次去重
+        let now = Date()
+        if now.timeIntervalSince(lastMuteToggle) < 0.2 { return }
+        lastMuteToggle = now
         let on = !settings.value.muted
         settings.update { $0.muted = on }
         send(["type": "mute", "on": on])
@@ -745,7 +751,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             if report.inputMonitoring, !self.globalInputIsActive {
                 self.globalInput.start()
                 self.globalInputIsActive = true
-                Log.write("已获得「输入监控」权限，键盘联动已启用（辅助功能=\(report.accessibility ? "有" : "无")）")
+                Log.write("已获得「输入监控」权限，键鼠联动已启用")
             }
         }
         RunLoop.main.add(timer, forMode: .common)
@@ -758,10 +764,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
     private func showPermissionHelp(justRequested: Bool) {
         let report = GlobalInput.permissionReport()
-        if report.inputMonitoring && report.accessibility {
+        if report.inputMonitoring {
             let ok = NSAlert()
             ok.messageText = "键鼠联动权限正常"
-            ok.informativeText = "键盘敲击、鼠标点击已经能被桌宠收到了，不用再设置。"
+            ok.informativeText = "键盘敲击、鼠标点击和滚轮已经能被桌宠收到了，不用再设置。"
             ok.addButton(withTitle: "好")
             NSApp.activate(ignoringOtherApps: true)
             _ = ok.runModal()
@@ -770,27 +776,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         if permissionAlertShown && !justRequested { return }
 
         let alert = NSAlert()
-        alert.messageText = "桌宠需要「输入监控」和「辅助功能」权限"
+        alert.messageText = "桌宠需要「输入监控」权限"
         alert.informativeText = """
-        这样你敲键盘、点鼠标时它才会跟着动（不授权它也能正常显示，只是不会对键盘有反应）。
+        这项权限一开，敲键盘、点鼠标、滚滚轮它都能跟着动（不授权它也能正常显示，只是不会对键鼠有反应）。
 
-        路径：系统设置 → 隐私与安全性 →
-        ①「输入监控」里勾上「\(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "白小纯桌宠")」（键盘必需）
-        ②「辅助功能」里勾上同一个 app（全局鼠标点击）
+        路径：系统设置 → 隐私与安全性 →「输入监控」
+        把「\(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "白小纯桌宠")」的开关打开。
+
+        监听用的是只读的 CGEventTap，只需要这一项，不需要「辅助功能」。
 
         当前状态：\(report.text)
         勾完这里会自动生效，不用重启。
         """
         alert.addButton(withTitle: "打开「输入监控」设置")
-        alert.addButton(withTitle: "打开「辅助功能」设置")
         alert.addButton(withTitle: "稍后")
         NSApp.activate(ignoringOtherApps: true)
         let response = alert.runModal()
         permissionAlertShown = true
         if response == .alertFirstButtonReturn {
             openPrivacyPane("Privacy_ListenEvent")
-        } else if response == .alertSecondButtonReturn {
-            openPrivacyPane("Privacy_Accessibility")
         }
     }
 
